@@ -1,0 +1,6 @@
+pyproject.toml
+qa_portfolio_api.egg-info/PKG-INFO
+qa_portfolio_api.egg-info/SOURCES.txt
+qa_portfolio_api.egg-info/dependency_links.txt
+qa_portfolio_api.egg-info/requires.txt
+qa_portfolio_api.egg-info/top_level.txt
