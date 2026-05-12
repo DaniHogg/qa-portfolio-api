@@ -119,9 +119,11 @@ def patch_post(post_id: int, payload: dict[str, Any]) -> dict[str, Any]:
 
 @app.delete("/posts/{post_id}")
 def delete_post(post_id: int) -> dict[str, Any]:
-    # Keep behavior deterministic and order-independent for test runs.
-    _ = post_id
-    return {}
+    for index, post in enumerate(store.posts):
+        if post["id"] == post_id:
+            del store.posts[index]
+            return {}
+    raise HTTPException(status_code=404, detail="Post not found")
 
 
 @app.get("/todos")
